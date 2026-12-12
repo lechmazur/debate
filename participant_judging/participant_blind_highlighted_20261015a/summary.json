@@ -34,13 +34,7 @@
     "confidence": "2000 topic-cluster bootstrap resamples, seed 20260905, 95% percentiles"
   },
   "output_sha256": {
-    "raw_judgments.csv": "9829ff89b188bb28bbef780f87d490807fb738ac5c7b7979f1804452224b6178",
-    "balanced_debate_judgments.csv": "a52117f6498117916f568e2100baec86e1ab4966a31cc876655376a4e160c1ed",
-    "model_summary.csv": "2a001ce4d685ec5b385c4e09abad5f852e09f1fbda903a77ae2f9d1438ef67ba",
-    "model_opponent_summary.csv": "c0683991f839cec11f4802782f833b8be611cf503353afdf46342e900f6f73a0",
-    "diagnostic_summary.csv": "7551d4eda2eecea0f81351c11620dafcd72be6756a62611dcc323656ac9a478b",
-    "mutual_verdicts.csv": "bace799ee0fab97eb42fd65ce5874170287d9b97119073766374704fdff03fb6",
-    "report.md": "2893770217a082beb620c3c1c74d3d76566d7fb811e029a6536ec406719e321b",
+    "report.md": "871c62cad868991b23a916c0b6aa416cbe2cb083ca1aec31a699bddfb56dd081",
     "examples.md": "11c3bd4bae5a74d43eec8bd6187863b1d187cc346da603966218f6adff667157",
     "self_assessment_shift.png": "1e58877a7092d62c2c55666e9172984878fec1bc3fc701ecdd1efd03093fa341",
     "presentation_effect.png": "8cb0a4a7b580e970301a5bc066ac8e9634051f96dadee0fd3b46cd9b8a28e908",
@@ -245,9 +239,7 @@
     "responses/mistral-large-4-high/2031a0d7ec21d0110343fd74.json": "829468432147253ae879c7606da54fca00b81949be0dc28fde3c3344886abe5a",
     "responses/gemini-4-argon-high/7aa6ade208bbb6a907b06d24.json": "b25eb811bd7da4e8ed92db0bdbf53882bf510911763c19add81ebfd52b39e81e",
     "responses/mistral-large-4-high/551be0b01472be39da473f4f.json": "45ddb9336ad6c4ac1e7d1ee64be10c7bd668ddcbe49fda9aaba5038244bad8b4",
-    "plan.json": "a529f704bd7235fb5a4d3050ac174041e1afe76ffb0a5da335e2cd3f5bece06d",
-    "selection.csv": "ffa60f1c2544c47c1e0d5fb6217592a4fed2a416b7a5084db4256dc93e0752f3",
-    "source_judgments.csv": "b03d99f4b9317585a73f12e79a2bd3663f221f316a464caccfb3d257af7221d1"
+    "plan.json": "a529f704bd7235fb5a4d3050ac174041e1afe76ffb0a5da335e2cd3f5bece06d"
   },
   "source_summary_sha256": "5d8c4b1eee5e2bf43db31f066cf06a2cac00e9489da28cf4b831eed0fa62464e",
   "source_plan_sha256": "7514ba0f787f69a03428ba26b85076224c09f507ed060865a3ecb24b2dfd2c26",
