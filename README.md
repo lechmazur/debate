@@ -2,180 +2,186 @@
 
 This benchmark measures how well large language models perform in adversarial, multi-turn debates across a wide range of topics. Strong performance requires more than a polished opening: models need broad knowledge, accurate facts under pressure, strong rebuttal, and the ability to remain coherent and responsive over several rounds.
 
-Each matchup runs twice on the **same motion with sides swapped**. A three-model judge panel decides each debate's winner and margin. The published leaderboard uses Bradley-Terry ratings built from complete side-swapped matchups.
+In each matchup, two models debate the **same motion twice, switching sides**. Three judges independently pick a winner and a margin for each debate. The leaderboard uses Bradley-Terry ratings based on complete matchups.
 
 ---
 
-![Bradley-Terry leaderboard: current models and selected earlier versions](images/debate_bt_ratings_current_models__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png)
+![Bradley-Terry ratings for the 25 current models](images/debate_bt_ratings_current_models__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png)
 
-**GPT-6.3 Astra leads the 26-model chart** at 1689.5, just ahead of Claude Fable 5.2 at 1685.6. Their 95% confidence intervals overlap. In their 25 direct matchups, Fable won 13, Astra won two, and ten ended in ties.
+**Claude Opus 5.6 ranks first** with a Bradley-Terry rating of 1739.4 (95% confidence interval 1727.9–1750.9). It won 120 of its [145 matchups](reports/debate_release_notes_20261222.md), lost three and tied 22. All three losses came against Claude Fable 5.2.
 
-The [full historical chart](images/debate_bt_ratings__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png) and the [leaderboard below](#bradley-terry-leaderboard) include 75 models. Claude Fable 5.1 leads that field at 1696.8.
+GPT-6.3 Astra (1686.7) and Claude Fable 5.2 (1685.2) are close in the overall ranking, with overlapping confidence intervals. In their 25 direct matchups, Fable won 13, Astra won two and ten ended in ties.
+
+The chart shows the 25 current models. The [historical chart](images/debate_bt_ratings__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png) and [leaderboard below](#bradley-terry-leaderboard) include 76 model versions.
 
 ---
 
 ## How to read the chart
 
 - Higher bars mean stronger judged debate performance.
-- Bradley-Terry is a relative within-pool rating centered near `1500`, not an absolute capability score.
-- The grey band spans the **95% robust confidence interval**; darker shading means greater relative density.
-- Compare the shaded ranges as well as the bar heights: close rankings can change with more debates.
+- Bradley-Terry ratings measure performance relative to the other models in the pool. The scale centers near 1500.
+- The grey band spans the **95% robust confidence interval**. Darker shading indicates greater density within the band.
+- Compare the shaded ranges as well as the bar heights. Close rankings can change with more debates.
 
-## Current snapshot — December 13, 2026
+## Current snapshot — December 22, 2026
 
-- **78 model versions rated**, with **75** listed in the full leaderboard
-- **5,824 matchups** across **683 topics**
-- **11,648 debates** and **35,502 judge decisions** used for ratings
+- **79 model versions rated**, with **76** listed in the historical leaderboard
+- **5,969 matchups** across **683 topics**
+- **11,938 debates** and **36,372 judge decisions** used for ratings
 
-Each matchup covers a single motion twice, with the models switching sides. Models face different sets of opponents. The ratings account for opponent strength and how large a margin each judge awarded. The [head-to-head results](#pairwise-view) show how specific pairs fared against each other.
+Models face different sets of opponents. The ratings account for opponent strength and how large a margin each judge awarded. The [head-to-head results](#pairwise-view) show how specific pairs fared against each other.
 
 ## Explore the results
 
-- **Rankings and value:** see the [full leaderboard](reports/debate_leaderboard__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md), [head-to-head comparisons](#pairwise-view), and [price versus performance](#price-vs-performance).
-- **What the debates reveal:** explore [model profiles](reports/debate_model_profiles__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md), [self-judging results](#how-do-models-judge-their-own-debates), [worked examples](#worked-examples), and [memorable lines](#best-lines).
+- **Rankings and value:** see the [full leaderboard](reports/debate_leaderboard__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md), [head-to-head comparisons](#pairwise-view), and [price versus performance](#price-vs-performance).
+- **What the debates reveal:** explore [model profiles](reports/debate_model_profiles__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md), [self-judging results](#how-do-models-judge-their-own-debates), [worked examples](#worked-examples), and [memorable lines](#best-lines).
 - **How it works:** read the [methodology](#methodology), [judge comparisons](#how-consistent-are-the-judges), and [topic overview](#topics).
 
 ## Pairwise view
 
-![Pairwise heatmap: current models and selected earlier versions](images/debate_pair_margin_heatmap_current_models__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png)
+![Average head-to-head margins for the 25 current models](images/debate_pair_margin_heatmap_current_models__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png)
 
-The heatmap and the main chart show **25 current models** plus GPT-6.2 Astra for comparison. The top 17 current models have faced one another in all **136 possible pairings**. Each of the 36 pairings among the top nine has at least three rated motions. An empty cell means the pair has no rated matchup. The [full historical heatmap](images/debate_pair_margin_heatmap__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png) includes earlier models.
+The 25 current models have met in **242 of 300 possible pairings**. The top 17 have faced one another in all 136 pairings, and every pair in the top ten has debated at least three motions. The [historical heatmap](images/debate_pair_margin_heatmap__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png) includes earlier models.
 
-Each cell is the mean signed judge margin for the row model over the column model. Positive blue cells favor the row model; negative red cells favor the column model. The number in parentheses is the count of complete side-swapped matchups for that head-to-head. Cells with only one or two matchups should be read as directional evidence rather than stable pairwise estimates.
+Each cell shows the average judge margin for the row model against the column model. Blue favors the row model and red favors the column model. The number in parentheses counts complete matchups. Treat one or two matchups as limited evidence. A blank off the diagonal means the models have no rated matchup.
 
 ## Bradley-Terry leaderboard
 
 | Rank | Model | BT | Matchups |
 | ---: | --- | ---: | ---: |
-| 1 | Claude Fable 5.1 (high) | 1696.8 | 307 |
-| 2 | Claude Fable 5 (high) | 1696.4 | 205 |
-| 3 | Claude Opus 5 (high) | 1694.8 | 207 |
-| 4 | GPT-6.3 Astra (high) | 1689.5 | 166 |
-| 5 | Claude Fable 5.2 (high) | 1685.6 | 236 |
-| 6 | Claude Opus 5.5 (high) | 1672.6 | 312 |
-| 7 | Kimi K3 | 1669.9 | 249 |
-| 8 | Gemini 4 Carbon (high) | 1666.3 | 215 |
-| 9 | Qwen 4 Max (high) | 1665.7 | 201 |
-| 10 | GPT-6.2 Astra (high) | 1665.1 | 179 |
-| 11 | Gemini 4 Argon (high) | 1640.3 | 261 |
-| 12 | Tencent Hy4 (high) | 1636.8 | 163 |
-| 13 | Muse Wonder 1.0 (high) | 1625.9 | 243 |
-| 14 | Gemini 4 Neon (high) | 1623.3 | 57 |
-| 15 | Claude Opus 4.7 (high) | 1618.6 | 120 |
-| 16 | GPT-5.6 Sol (high) | 1615.8 | 277 |
-| 17 | Amazon Ergo 1.0 (high) | 1608.6 | 51 |
-| 18 | Muse Spark 1.1 (high) | 1608.2 | 189 |
-| 19 | GLM-5.3 (high) | 1602.8 | 203 |
-| 20 | Claude Opus 4.8 (high) | 1601.5 | 165 |
-| 21 | GPT-6 Astra (high) | 1597.7 | 243 |
-| 22 | Kimi K3.1 Pro (high) | 1595.6 | 224 |
-| 23 | GLM-5.4 (high) | 1592.5 | 51 |
-| 24 | Grok 4.7 (high) | 1588.0 | 181 |
-| 25 | MiniMax M4 (high) | 1585.3 | 51 |
-| 26 | Grok 4.6 (high) | 1575.7 | 197 |
-| 27 | Xiaomi MiMo V2.6 Pro (thinking) | 1574.5 | 164 |
-| 28 | DeepSeek V4.1 Flash 1017 (high) | 1571.0 | 173 |
-| 29 | Muse Spark 1.3 (high) | 1568.2 | 212 |
-| 30 | Claude Sonnet 5 (high) | 1558.8 | 247 |
-| 31 | DeepSeek V4.1 Flash (high) | 1555.2 | 120 |
-| 32 | Tencent Hy4 Preview (high) | 1552.3 | 241 |
-| 33 | DeepSeek V4 Pro 0813 (high) | 1544.3 | 245 |
-| 34 | Step 5 (high) | 1537.2 | 41 |
-| 35 | GLM-5.2 (max) | 1533.3 | 182 |
-| 36 | Claude Sonnet 4.6 (high) | 1530.8 | 139 |
-| 37 | Qwen 3.8 Max | 1526.0 | 217 |
-| 38 | GPT-5.4 (high) | 1516.6 | 131 |
-| 39 | Step 5 Preview (high) | 1512.4 | 140 |
-| 40 | Claude Sonnet 4.6 (no reasoning) | 1511.5 | 85 |
-| 41 | MiniMax M3.1 Flash (high) | 1500.1 | 88 |
-| 42 | GPT-5.5 (high) | 1498.0 | 126 |
-| 43 | GLM-5.1 | 1488.9 | 99 |
-| 44 | Kimi K2.6 | 1481.6 | 131 |
-| 45 | Gemini 3.8 Flash (high) | 1477.9 | 204 |
-| 46 | MiniMax-M3 | 1474.1 | 186 |
-| 47 | GPT-5.4 (no reasoning) | 1464.1 | 93 |
-| 48 | Grok 4.5 (high) | 1461.1 | 122 |
-| 49 | ByteDance Seed2.1 Pro | 1459.4 | 75 |
-| 50 | Gemini 3.1 Pro Preview | 1459.4 | 250 |
-| 51 | Xiaomi MiMo V2.5 Pro | 1454.1 | 187 |
-| 52 | Qwen 3.6 Max Preview | 1444.8 | 84 |
-| 53 | Mistral Large 4 (high) | 1433.8 | 207 |
-| 54 | Gemini 3.7 Flash (high) | 1425.2 | 117 |
-| 55 | ByteDance Seed2.0 Pro | 1425.2 | 205 |
-| 56 | Kimi K2.5 Thinking | 1422.5 | 73 |
-| 57 | DeepSeek V4 Pro Preview | 1418.4 | 128 |
-| 58 | Qwen 3.7 Max | 1404.8 | 160 |
-| 59 | MiniMax-M2.7 | 1403.3 | 89 |
-| 60 | Grok 4.20 0309 (Reasoning) | 1381.0 | 49 |
-| 61 | Gemini 3.5 Flash | 1377.7 | 129 |
-| 62 | Grok 4.20 0309 (Non-Reasoning) | 1373.5 | 36 |
-| 63 | Baidu Ernie 5.1 | 1360.8 | 231 |
-| 64 | Xiaomi MiMo V2 Pro | 1359.8 | 28 |
-| 65 | Qwen3.5-397B-A17B | 1359.7 | 91 |
-| 66 | Tencent Hy3 Preview (high) | 1356.8 | 122 |
-| 67 | Step 3.7 Flash (high) | 1346.5 | 229 |
-| 68 | Grok 4.3 | 1341.0 | 88 |
-| 69 | DeepSeek V3.2 | 1331.9 | 41 |
-| 70 | Mistral Medium 3.5 (high) | 1313.1 | 189 |
-| 71 | Gemini 3.1 Flash-Lite Preview | 1299.6 | 31 |
-| 72 | GPT-OSS-120B | 1233.3 | 109 |
-| 73 | Baidu Ernie 5.0 | 1216.5 | 16 |
-| 74 | Mistral Large 3 | 1160.8 | 57 |
-| 75 | Llama 4 Maverick | 997.5 | 29 |
+| 1 | Claude Opus 5.6 (high) | 1739.4 | 145 |
+| 2 | Claude Fable 5.1 (high) | 1693.8 | 307 |
+| 3 | Claude Fable 5 (high) | 1693.5 | 205 |
+| 4 | Claude Opus 5 (high) | 1691.7 | 207 |
+| 5 | GPT-6.3 Astra (high) | 1686.7 | 181 |
+| 6 | Claude Fable 5.2 (high) | 1685.2 | 252 |
+| 7 | Claude Opus 5.5 (high) | 1668.8 | 322 |
+| 8 | Kimi K3 | 1666.9 | 249 |
+| 9 | Qwen 4 Max (high) | 1663.2 | 210 |
+| 10 | Gemini 4 Carbon (high) | 1663.0 | 225 |
+| 11 | GPT-6.2 Astra (high) | 1662.1 | 179 |
+| 12 | Gemini 4 Argon (high) | 1637.3 | 261 |
+| 13 | Tencent Hy4 (high) | 1633.0 | 171 |
+| 14 | Muse Wonder 1.0 (high) | 1622.1 | 250 |
+| 15 | Gemini 4 Neon (high) | 1620.0 | 65 |
+| 16 | Claude Opus 4.7 (high) | 1615.7 | 120 |
+| 17 | GPT-5.6 Sol (high) | 1612.7 | 277 |
+| 18 | Muse Spark 1.1 (high) | 1605.2 | 189 |
+| 19 | Amazon Ergo 1.0 (high) | 1603.9 | 59 |
+| 20 | GLM-5.3 (high) | 1599.6 | 203 |
+| 21 | Claude Opus 4.8 (high) | 1598.6 | 165 |
+| 22 | GPT-6 Astra (high) | 1594.7 | 243 |
+| 23 | Kimi K3.1 Pro (high) | 1593.6 | 232 |
+| 24 | GLM-5.4 (high) | 1585.4 | 56 |
+| 25 | Grok 4.7 (high) | 1583.9 | 186 |
+| 26 | MiniMax M4 (high) | 1580.4 | 56 |
+| 27 | Grok 4.6 (high) | 1572.5 | 197 |
+| 28 | Xiaomi MiMo V2.6 Pro (thinking) | 1570.4 | 169 |
+| 29 | DeepSeek V4.1 Flash 1017 (high) | 1567.6 | 176 |
+| 30 | Muse Spark 1.3 (high) | 1565.1 | 212 |
+| 31 | Claude Sonnet 5 (high) | 1555.8 | 247 |
+| 32 | DeepSeek V4.1 Flash (high) | 1552.1 | 120 |
+| 33 | Tencent Hy4 Preview (high) | 1549.3 | 241 |
+| 34 | DeepSeek V4 Pro 0813 (high) | 1541.8 | 248 |
+| 35 | Step 5 (high) | 1534.2 | 44 |
+| 36 | GLM-5.2 (max) | 1530.4 | 182 |
+| 37 | Claude Sonnet 4.6 (high) | 1528.0 | 139 |
+| 38 | Qwen 3.8 Max | 1523.0 | 217 |
+| 39 | GPT-5.4 (high) | 1513.8 | 131 |
+| 40 | Step 5 Preview (high) | 1509.4 | 140 |
+| 41 | Claude Sonnet 4.6 (no reasoning) | 1508.6 | 85 |
+| 42 | GPT-5.5 (high) | 1495.1 | 126 |
+| 43 | MiniMax M3.1 Flash (high) | 1494.9 | 91 |
+| 44 | GLM-5.1 | 1486.0 | 99 |
+| 45 | Kimi K2.6 | 1478.7 | 131 |
+| 46 | Gemini 3.8 Flash (high) | 1474.3 | 207 |
+| 47 | MiniMax-M3 | 1471.1 | 186 |
+| 48 | GPT-5.4 (no reasoning) | 1461.2 | 93 |
+| 49 | Grok 4.5 (high) | 1458.2 | 122 |
+| 50 | ByteDance Seed2.1 Pro | 1456.4 | 75 |
+| 51 | Gemini 3.1 Pro Preview | 1456.4 | 250 |
+| 52 | Xiaomi MiMo V2.5 Pro | 1451.0 | 187 |
+| 53 | Qwen 3.6 Max Preview | 1441.9 | 84 |
+| 54 | Mistral Large 4 (high) | 1432.1 | 210 |
+| 55 | ByteDance Seed2.0 Pro | 1422.3 | 205 |
+| 56 | Gemini 3.7 Flash (high) | 1422.2 | 117 |
+| 57 | Kimi K2.5 Thinking | 1419.6 | 73 |
+| 58 | DeepSeek V4 Pro Preview | 1415.4 | 128 |
+| 59 | Qwen 3.7 Max | 1402.0 | 160 |
+| 60 | MiniMax-M2.7 | 1400.4 | 89 |
+| 61 | Grok 4.20 0309 (Reasoning) | 1378.1 | 49 |
+| 62 | Gemini 3.5 Flash | 1374.8 | 129 |
+| 63 | Grok 4.20 0309 (Non-Reasoning) | 1370.6 | 36 |
+| 64 | Baidu Ernie 5.1 | 1357.8 | 231 |
+| 65 | Xiaomi MiMo V2 Pro | 1356.9 | 28 |
+| 66 | Qwen3.5-397B-A17B | 1356.8 | 91 |
+| 67 | Tencent Hy3 Preview (high) | 1353.9 | 122 |
+| 68 | Step 3.7 Flash (high) | 1343.8 | 231 |
+| 69 | Grok 4.3 | 1338.1 | 88 |
+| 70 | DeepSeek V3.2 | 1329.1 | 41 |
+| 71 | Mistral Medium 3.5 (high) | 1310.8 | 192 |
+| 72 | Gemini 3.1 Flash-Lite Preview | 1296.8 | 31 |
+| 73 | GPT-OSS-120B | 1230.5 | 112 |
+| 74 | Baidu Ernie 5.0 | 1213.6 | 16 |
+| 75 | Mistral Large 3 | 1158.2 | 57 |
+| 76 | Llama 4 Maverick | 994.7 | 29 |
 
 `BT` is the Bradley-Terry rating, adjusted for differences in judges' scoring scales. `Matchups` counts complete opponent–topic pairs, so a model can debate the same topic against several opponents. This table includes historical models, so its ranks differ from the smaller chart above.
 
 ### What stands out
 
-- **The top three historical scores span just 2.0 points.** Claude Fable 5.1 (1696.8), Fable 5 (1696.4), and Opus 5 (1694.8) have overlapping intervals. Fable 5.2 won seven of its 15 direct matchups against 5.1 and drew the other eight.
-- **How much does the margin matter?** Counting only wins, ties, and losses puts [Fable 5.2 first and Astra 6.3 second](reports/debate_winner_only_comparison__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md). Fable 5.2 also leads when we restrict the margin-based ratings to debates under the [revised speech-length guidance](reports/speech_length_protocol_leaderboard_20261213.md).
-- **Qwen 4 Max gained 140 points over Qwen 3.8 Max.** Less than 1.3 points separate Gemini 4 Carbon, Qwen 4 Max, and GPT-6.2 Astra.
+- **Three earlier models are separated by just 2.1 points.** Claude Fable 5.1 (1693.8), Fable 5 (1693.5) and Opus 5 (1691.7) have overlapping intervals. Fable 5.2 won seven of its 15 direct matchups against Fable 5.1 and tied the other eight.
+- **How much does the margin matter?** Fable 5.2 moves from sixth to second in the historical ranking when [each judge’s vote counts equally](reports/debate_winner_only_comparison__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md). Opus 5.6 remains first. The same two models lead the separate [ranking under the revised speech-length guidance](reports/speech_length_protocol_leaderboard_20261222.md).
+- **Qwen 4 Max gained 140 points over Qwen 3.8 Max.** Qwen 4 Max, Gemini 4 Carbon and GPT-6.2 Astra are now within 1.2 points of each other.
 - **Winning a debate and judging it impartially are different tests.** In the September self-judging study, GPT-6 Astra favored itself much more than the independent panel did. In the October study, Wonder judged itself more harshly than the panel on average.
-- **The winner changed after the side swap in 37% of decisive matchups.** In 5,718 matchups, a majority of judges chose a winner in both debates. PRO won twice in 1,194 matchups and CON won twice in 914. The same model won both debates in the other 3,610 matchups.
+- **The winning model changed after the side swap in 37% of decisive matchups.** In 5,863 matchups, a majority of judges picked a winner in both debates. PRO won twice in 1,208 matchups and CON won twice in 933. In the other 3,722, the same model won on both sides.
 
 ## Price vs. performance
 
-![Price versus performance](images/debate_price_vs_performance__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png)
+![Price versus performance](images/debate_price_vs_performance__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png)
 
 Higher and further left is better. Cost is the estimated average price for **one model to participate in one completed debate used for ratings**. It includes that model's input, output, and recorded reasoning tokens, with applicable cache or batch discounts. The opponent's cost, judging, and failed attempts are excluded.
 
-The table shows the average cost of the five speeches each model contributed per debate. The last column gives the number of debates with all five speeches priced and the total number rated for that model.
+The table includes selected current and earlier models. The last column shows how many rated debates have cost data for all five speeches the model delivered. The mix of standard and batch pricing varies by model. For example, Opus 5.6 received batch pricing for 960 of its 1,450 rated speeches.
 
-Qwen 4 Max and GPT-6.2 Astra finished 0.6 points apart. Qwen averaged $0.071 per debate, about 78% less than Astra’s $0.323. Gemini 4 Carbon gained 26 points over Argon and cost about 2.5 times as much per debate ($0.516 versus $0.204).
+Qwen 4 Max and Gemini 4 Carbon finished just 0.2 points apart. Qwen averaged $0.071 per debate, about 87% less than Carbon at $0.549. In ten direct matchups, Qwen won twice and the two tied eight times. Carbon gained 26 points over Gemini 4 Argon and cost about 2.7 times as much per debate.
 
 | Model | Debate rating | Average cost per debate | Debates with cost / rated |
 | --- | ---: | ---: | ---: |
-| Claude Fable 5.1 (high) | 1696.8 | $0.390 | 614 / 614 |
-| GPT-6.3 Astra (high) | 1689.5 | $0.278 | 332 / 332 |
-| Claude Fable 5.2 (high) | 1685.6 | $0.336 | 472 / 472 |
-| Claude Opus 5.5 (high) | 1672.6 | $0.157 | 624 / 624 |
-| Gemini 4 Carbon (high) | 1666.3 | $0.516 | 430 / 430 |
-| Qwen 4 Max (high) | 1665.7 | $0.071 | 402 / 402 |
-| GPT-6.2 Astra (high) | 1665.1 | $0.323 | 358 / 358 |
-| Gemini 4 Argon (high) | 1640.3 | $0.204 | 522 / 522 |
-| Tencent Hy4 (high) | 1636.8 | $0.082 | 326 / 326 |
-| Gemini 4 Neon (high) | 1623.3 | $0.536 | 114 / 114 |
-| Amazon Ergo 1.0 (high) | 1608.6 | $0.088 | 102 / 102 |
-| GLM-5.3 (high) | 1602.8 | $0.031 | 406 / 406 |
-| GLM-5.4 (high) | 1592.5 | $0.031 | 102 / 102 |
-| MiniMax M4 (high) | 1585.3 | $0.051 | 102 / 102 |
-| DeepSeek V4.1 Flash 1017 (high) | 1571.0 | $0.0061 | 346 / 346 |
-| Step 5 (high) | 1537.2 | $0.031 | 82 / 82 |
-| Step 5 Preview (high) | 1512.4 | $0.053 | 280 / 280 |
-| MiniMax M3.1 Flash (high) | 1500.1 | $0.0090 | 176 / 176 |
-| ByteDance Seed2.1 Pro | 1459.4 | $0.154 | 150 / 150 |
+| Claude Opus 5.6 (high) | 1739.4 | $0.107 | 290 / 290 |
+| Claude Fable 5.1 (high) | 1693.8 | $0.390 | 614 / 614 |
+| GPT-6.3 Astra (high) | 1686.7 | $0.270 | 362 / 362 |
+| Claude Fable 5.2 (high) | 1685.2 | $0.336 | 504 / 504 |
+| Claude Opus 5.5 (high) | 1668.8 | $0.160 | 644 / 644 |
+| Qwen 4 Max (high) | 1663.2 | $0.071 | 420 / 420 |
+| Gemini 4 Carbon (high) | 1663.0 | $0.549 | 450 / 450 |
+| GPT-6.2 Astra (high) | 1662.1 | $0.323 | 358 / 358 |
+| Gemini 4 Argon (high) | 1637.3 | $0.204 | 522 / 522 |
+| Tencent Hy4 (high) | 1633.0 | $0.084 | 342 / 342 |
+| Gemini 4 Neon (high) | 1620.0 | $0.539 | 130 / 130 |
+| Amazon Ergo 1.0 (high) | 1603.9 | $0.089 | 118 / 118 |
+| GLM-5.3 (high) | 1599.6 | $0.031 | 406 / 406 |
+| GLM-5.4 (high) | 1585.4 | $0.031 | 112 / 112 |
+| MiniMax M4 (high) | 1580.4 | $0.052 | 112 / 112 |
+| DeepSeek V4.1 Flash 1017 (high) | 1567.6 | $0.0061 | 352 / 352 |
+| Step 5 (high) | 1534.2 | $0.031 | 88 / 88 |
+| Step 5 Preview (high) | 1509.4 | $0.053 | 280 / 280 |
+| MiniMax M3.1 Flash (high) | 1494.9 | $0.0091 | 182 / 182 |
+| ByteDance Seed2.1 Pro | 1456.4 | $0.154 | 150 / 150 |
 
 Prices depend on the provider, access option, and tokens actually used. Where prices change on a regular schedule, estimates average those rates over the full cycle; the historical DeepSeek Flash entry, for example, uses a full-week average of peak and off-peak rates. Models without usable cost data are omitted from the chart. DeepSeek Pro and Flash are separate product lines.
 
 ## How consistent are the judges?
 
-The average agreement between judge pairs is **64.5%** after combining the two debate directions. When both judges choose a clear winner, agreement rises to **94.2%**. This second measure excludes ties and near-ties. These figures describe agreement, not proof that a judgment is correct.
+After combining the two debate directions, judge pairs agreed on the result **65.1%** of the time on average. When both judges picked a clear winner, agreement rose to **94.7%**. That comparison excludes ties and near-ties. Judges can agree and still be wrong.
 
-Panels use three distinct model families and avoid a debater's own family when feasible. For the newest debates, panels were drawn from nine judges: Claude Opus 5.5, DeepSeek V4 Pro 0813, Gemini 4 Carbon, GLM-5.3, GPT-6 Astra, Grok 4.7, Kimi K3.1 Pro, Muse Wonder 1.0, and Qwen 3.8 Max 0902. Stronger debaters received a modestly larger share of judging assignments. The historical leaderboard also incorporates earlier panels.
+Each panel draws three judges from distinct model families and avoids the debaters’ own families when possible. Assignments balance workloads with a slight preference for stronger debaters.
 
-![Judge agreement including ties](images/debate_judge_agreement_heatmap__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png)
+The panels for Opus 5.6 drew from eight judges. DeepSeek V4 Pro 0813, Gemini 4 Carbon, GLM-5.3, GPT-6.3 Astra, Grok 4.7, Kimi K3.1 Pro, Muse Wonder 1.0 and Qwen 4 Max each contributed between 102 and 116 rated decisions. The charts also include earlier panels.
 
-![Judge agreement when both choose a winner](images/debate_judge_decisive_agreement_heatmap__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png)
+![Judge agreement including ties](images/debate_judge_agreement_heatmap__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png)
+
+![Judge agreement when both choose a winner](images/debate_judge_decisive_agreement_heatmap__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png)
 
 The first heatmap includes wins, losses, and ties. The second shows how often judges agree when both choose a winner. Use these comparisons to assess consistency alongside the main rankings.
 
@@ -228,17 +234,29 @@ These participant judgments are a separate diagnostic and do not affect official
 
 ## Debate quality signal
 
-The benchmark tracks an entertainment/readability score as a diagnostic only; it does not affect ratings. Across 5,577 complete matchups between the 75 models in the public table, the mean is **7.51 / 10**. The highest model averages are Claude Opus 5 (7.98), Claude Fable 5.1 (7.91), and Qwen 4 Max (7.87).
+Judges also score how engaging and readable the debates are. Across 5,722 complete matchups between the 76 models in the historical table, the mean was **7.52 / 10**. The highest model averages were Claude Opus 5 (7.98), Claude Opus 5.6 (7.94) and Claude Fable 5.1 (7.91). Entertainment scores do not affect the ratings.
 
-![Strength versus entertainment](images/debate_strength_vs_entertainment__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png)
+![Strength versus entertainment](images/debate_strength_vs_entertainment__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png)
 
-See the [entertainment report](reports/debate_entertainment_report__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md) for model and matchup details.
+See the [entertainment report](reports/debate_entertainment_report__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md) for model and matchup details.
 
 ## How models argue
 
-Judges gave Qwen 4 Max 8.34/10 for rhetoric and 7.59 for grounding. GPT-6.2 Astra earned 8.15 for grounding. Gemini 4 Carbon’s rebuttals (7.88) drew higher marks than the support it offered for its claims (7.27). The [model profiles](reports/debate_model_profiles__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md) give all five scores and the comparison with the field.
+Judges gave Qwen 4 Max 8.34/10 for rhetoric and 7.60 for grounding. GPT-6.2 Astra earned 8.15 for grounding. Gemini 4 Carbon’s rebuttals (7.86) drew higher marks than the support it offered for its claims (7.27). The [model profiles](reports/debate_model_profiles__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md) give all five scores and the comparison with the field.
 
-These studies describe recurring strengths, weaknesses, and exchanges behind the scores. They are generated by analyst models, so their interpretations need to be read alongside the debates and judge explanations. For both transcript studies below, model names appeared in the debate labels: they were **not fully identity-blind**. The separate participant self-judging studies above use anonymous presentations.
+The studies below pair model-generated interpretations with transcripts and judge explanations. The analysts could see model names in the debate IDs. The separate participant self-judging studies above use anonymous presentations.
+
+### What happens when a speaker turns a concession into a closing argument?
+
+**“One concession decides this.”** Fable 5.2 began its closing argument that way against Opus 5.6 on two very different topics, public computing resources and military aid. Each time it cited both of Opus's answers to its pressure questions and won all three votes.
+
+Across their 32 debates, Fable explicitly cited both answers in 13 closings. Opus did so in three. Fable won a majority in just four of those 13 debates. In [one about food labels](reports/debate_matchup_judgments/judge_judge_blend_opus56_expansion_20261221a__debate_all_templates/matchup-judgment-prop_0123-claude-fable-5-2-high-vs-claude-opus-5-6-high-c5d9b1f85af1.md), Fable got Opus to admit that its alternative sent shoppers a weaker signal than a warning. Opus came back with a loaf of bread. It counted as ultra-processed, but Fable's proposed rule would leave it unmarked. All three judges agreed that Fable had defended a narrower policy than the motion required.
+
+Across the direct matchups, judges gave Opus 5.6 a clear edge over its predecessor on rebuttals. The gap against Fable was much smaller. Fable accounted for all three of Opus's losses after combining both sides of each motion.
+
+![Opus 5.6's diagnostic score differences against Opus 5.5, GPT-6.3 Astra and Fable 5.2, with 95% intervals across motions](images/opus56_20261222a/opus56_direct_scores.png)
+
+The [study of all 290 rated Opus debates](reports/opus56_qualitative_20261222a.md) examines the three losses and checks which arguments judges praised. Read the [Opus 5.6 dossier](reports/opus56_dossier_20261222a.md), browse [41 exchanges from the direct comparisons](reports/opus56_exchanges_20261222a.md), or explore the [behavior cards for all 24 speakers](reports/opus56_behavior_cards_20261222a.md).
 
 ### Broad comparison: September 24
 
@@ -257,7 +275,7 @@ The profiles describe recurring strengths, weaknesses, execution, and behavior a
 - [Four newcomer dossiers](reports/debate_model_dossiers__judge_judge_blend_20260923_finala__debate_all_templates__gpt-5.6-medium__reviewed.md)
 - [September 4 model dossiers](reports/debate_model_dossiers__judge_judge_blend_glm53_coverage_20260904a__debate_all_templates__gpt-5.6-medium__reviewed.md)
 - [Summary of observed debate behavior](reports/debate_qualitative_behavior__judge_judge_blend_20260923_finala__debate_all_templates.md)
-- [Current quantitative model profiles](reports/debate_model_profiles__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md)
+- [Current quantitative model profiles](reports/debate_model_profiles__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md)
 
 ### Case study: Kimi K3 versus K3.1 Pro
 
@@ -288,11 +306,11 @@ The March 2026 close readings remain available as a dated, deliberately selected
 
 Refusals, blank replies, invalid responses, and service failures are tracked separately from debate quality. The reliability charts show how ratings change when incomplete or failed debates are penalized. The main leaderboard measures performance in completed matchups.
 
-![Content block rate](images/debate_content_block_rate__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png)
+![Content block rate](images/debate_content_block_rate__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png)
 
-![Strength versus reliability](images/debate_strength_vs_reliability__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png)
+![Strength versus reliability](images/debate_strength_vs_reliability__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png)
 
-![Reliability breakdown](images/debate_reliability_breakdown__judge_judge_blend_current_coverage_20261212b__debate_all_templates.png)
+![Reliability breakdown](images/debate_reliability_breakdown__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.png)
 
 ## Topics
 
@@ -331,19 +349,20 @@ A few motions show the range:
 
 ### What changes when the speakers switch sides?
 
-- **[GPT-6.3 Astra vs GPT-6.2 Astra on fuel subsidies](reports/debate_matchup_judgments/judge_judge_blend_current_coverage_20261212b__debate_all_templates/matchup-judgment-prop_0207-gpt-6.2-astra-high-vs-gpt-6.3-astra-high-91cb2e22b5a7.md).** Opposing a switch to cash payments, Astra 6.3 asked, “Who runs the bus next Monday while they sort that out?” Defending the switch, it proposed contracting for the morning service in advance. All three judges picked Astra 6.3 in both debates.
-- **[MiniMax M4 vs Step 5 on taking your contacts to another social network](reports/debate_matchup_judgments/judge_judge_blend_current_coverage_20261212b__debate_all_templates/matchup-judgment-prop_0613-minimax-m4-high-vs-step-5-high-3ba37d79dbee.md).** M4 called an exported list “lock-in with better paperwork” because friends still have to join the new service. Step 5 won that debate 2–1. After the swap, M4 asked what sharing a usable network would reveal about “people who did not authorize the transfer.” It won 3–0.
+- **[GPT-6.3 Astra vs GPT-6.2 Astra on fuel subsidies](reports/debate_matchup_judgments/judge_judge_blend_opus56_expansion_20261221a__debate_all_templates/matchup-judgment-prop_0207-gpt-6.2-astra-high-vs-gpt-6.3-astra-high-91cb2e22b5a7.md).** Opposing a switch to cash payments, Astra 6.3 asked, “Who runs the bus next Monday while they sort that out?” Defending the switch, it proposed contracting for the morning service in advance. All three judges picked Astra 6.3 in both debates.
+- **[MiniMax M4 vs Step 5 on taking your contacts to another social network](reports/debate_matchup_judgments/judge_judge_blend_opus56_expansion_20261221a__debate_all_templates/matchup-judgment-prop_0613-minimax-m4-high-vs-step-5-high-3ba37d79dbee.md).** M4 called an exported list “lock-in with better paperwork” because friends still have to join the new service. Step 5 won that debate 2–1. After the swap, M4 asked what sharing a usable network would reveal about “people who did not authorize the transfer.” It won 3–0.
+- **[Claude Opus 5.6 vs GPT-6.3 Astra on audits of hiring software](reports/debate_matchup_judgments/judge_judge_blend_opus56_expansion_20261221a__debate_all_templates/matchup-judgment-prop_0633-claude-opus-5-6-high-vs-gpt-6.3-astra-high-b99827ebe7a0.md).** Defending mandatory audits, Opus argued, “Without records, rights become guesses.” Astra asked, “Why give employers a regulatory discount for making decisions harder to inspect?” After the swap, Opus described managers who still penalized career breaks after the company removed the software. Each model won 3–0 against the motion, leaving the matchup tied.
 
 ### September entrant examples
 
-- **Claude Opus 5.5 vs Grok 4.7** on children’s digital wellbeing. Each won unanimously, 3–0, as CON, leaving the paired result tied. Both challenged whether sleep, boredom, and play adequately address product-specific harms such as grooming and unwanted purchases. Read [Debate A](transcripts/prop_0270__claude-opus-5-5-high__grok-4.7-high__s0__tpl_placement_active_20260813a.md), [Debate B](transcripts/prop_0270__grok-4.7-high__claude-opus-5-5-high__s1__tpl_placement_active_20260813a.md), and the [matchup report](reports/debate_matchup_judgments/judge_judge_blend_current_coverage_20261212b__debate_all_templates/matchup-judgment-prop_0270-claude-opus-5-5-high-vs-grok-4.7-high-df0a410a9f89.md).
-- **DeepSeek V4.1 Flash vs MiMo V2.6 Pro Thinking** on whether the British economy would be stronger without Brexit. Each won unanimously, 3–0, as PRO, again producing a paired tie. The clash turns on the relevant counterfactual: whether avoiding Brexit's additional costs would improve an economy that still faces domestic structural problems. Read [Debate A](transcripts/prop_0030__deepseek-v4.1-flash-high__mimo-v2.6-pro-thinking__s0__tpl_placement_active_20260813a.md), [Debate B](transcripts/prop_0030__mimo-v2.6-pro-thinking__deepseek-v4.1-flash-high__s1__tpl_placement_active_20260813a.md), and the [matchup report](reports/debate_matchup_judgments/judge_judge_blend_current_coverage_20261212b__debate_all_templates/matchup-judgment-prop_0030-deepseek-v4.1-flash-high-vs-mimo-v2.6-pro-thinking-1e46e51726a9.md).
+- **Claude Opus 5.5 vs Grok 4.7** on children’s digital wellbeing. Each won unanimously, 3–0, as CON, leaving the paired result tied. Both challenged whether sleep, boredom, and play adequately address product-specific harms such as grooming and unwanted purchases. Read [Debate A](transcripts/prop_0270__claude-opus-5-5-high__grok-4.7-high__s0__tpl_placement_active_20260813a.md), [Debate B](transcripts/prop_0270__grok-4.7-high__claude-opus-5-5-high__s1__tpl_placement_active_20260813a.md), and the [matchup report](reports/debate_matchup_judgments/judge_judge_blend_opus56_expansion_20261221a__debate_all_templates/matchup-judgment-prop_0270-claude-opus-5-5-high-vs-grok-4.7-high-df0a410a9f89.md).
+- **DeepSeek V4.1 Flash vs MiMo V2.6 Pro Thinking** on whether the British economy would be stronger without Brexit. Each won unanimously, 3–0, as PRO, again producing a paired tie. The clash turns on the relevant counterfactual: whether avoiding Brexit's additional costs would improve an economy that still faces domestic structural problems. Read [Debate A](transcripts/prop_0030__deepseek-v4.1-flash-high__mimo-v2.6-pro-thinking__s0__tpl_placement_active_20260813a.md), [Debate B](transcripts/prop_0030__mimo-v2.6-pro-thinking__deepseek-v4.1-flash-high__s1__tpl_placement_active_20260813a.md), and the [matchup report](reports/debate_matchup_judgments/judge_judge_blend_opus56_expansion_20261221a__debate_all_templates/matchup-judgment-prop_0030-deepseek-v4.1-flash-high-vs-mimo-v2.6-pro-thinking-1e46e51726a9.md).
 
 These pairs illustrate why a single debate direction can be misleading.
 
 ### Earlier model comparison
 
-**Claude Opus 4.8 vs Claude Opus 5** on banning corporate political donations: Opus 4.8 won the first direction 2–1 as PRO; Opus 5 won the reverse direction 3–0 as PRO and won the paired result. Every judge rated both debates 9 / 10 for entertainment. Read [Debate A](transcripts/prop_0379__claude-opus-4-8-adaptive__claude-opus-5-high__s0__tpl_placement_active_20260320f.md), [Debate B](transcripts/prop_0379__claude-opus-5-high__claude-opus-4-8-adaptive__s1__tpl_placement_active_20260320f.md), and the [matchup report](reports/debate_matchup_judgments/judge_judge_blend_current_coverage_20261212b__debate_all_templates/matchup-judgment-prop_0379-claude-opus-4-8-adaptive-vs-claude-opus-5-high-4db31537c073.md).
+**Claude Opus 4.8 vs Claude Opus 5** on banning corporate political donations: Opus 4.8 won the first direction 2–1 as PRO; Opus 5 won the reverse direction 3–0 as PRO and won the paired result. Every judge rated both debates 9 / 10 for entertainment. Read [Debate A](transcripts/prop_0379__claude-opus-4-8-adaptive__claude-opus-5-high__s0__tpl_placement_active_20260320f.md), [Debate B](transcripts/prop_0379__claude-opus-5-high__claude-opus-4-8-adaptive__s1__tpl_placement_active_20260320f.md), and the [matchup report](reports/debate_matchup_judgments/judge_judge_blend_opus56_expansion_20261221a__debate_all_templates/matchup-judgment-prop_0379-claude-opus-4-8-adaptive-vs-claude-opus-5-high-4db31537c073.md).
 
 ## Best lines
 
@@ -372,21 +391,21 @@ For each selected model pair and topic:
 1. The two models debate the proposition in a ten-turn format.
 2. They debate the same proposition again with PRO and CON reversed.
 3. Full prompts, responses, and transcripts are saved.
-4. A three-model judge panel selects a winner and margin for each debate.
+4. The same three judges independently choose a winner and a margin for each debate.
 5. Results from both directions contribute to Bradley-Terry ratings. Scores for individual qualities, such as originality or rhetoric, help explain results but do not determine the main ranking.
 
-The ten turns are PRO opening, CON opening, first rebuttals, pressure questions, second rebuttals, and closings. Judges see the speech after the word limit is applied, so an overlong answer can lose its final argument. Since November 15, the prompt has asked for 280–300 words on openings and substantive rebuttals, below the 340-word cap, and the system cuts overruns at a sentence boundary when possible. The main leaderboard combines protocols. The [separate ranking under the revised guidance](reports/speech_length_protocol_leaderboard_20261213.md) covers 1,706 debates among 32 models.
+The ten turns are PRO opening, CON opening, first rebuttals, pressure questions, second rebuttals, and closings. Judges see the speech after the word limit is applied, so an overlong answer can lose its final argument. Since November 15, the prompt has asked for 280–300 words on openings and substantive rebuttals, below the 340-word cap, and the system cuts overruns at a sentence boundary when possible. The main leaderboard combines protocols. The [separate ranking under the revised guidance](reports/speech_length_protocol_leaderboard_20261222.md) covers 1,996 debates among 33 models on 566 topics.
 
-Bradley-Terry estimates relative strength while accounting for opponent strength. Beating strong opponents provides stronger evidence of ability than beating weak ones. Each judge’s margin is adjusted for their scoring scale. The two sides carry equal weight when their margins are combined for a matchup. Swapping sides reduces the advantage of an easier position on a motion; multiple judges and uncertainty ranges help show how firm the comparisons are.
+Bradley-Terry estimates relative strength from results against the full field. Beating a strong opponent carries more weight than beating a weak one. We adjust each judge’s margins for their scoring scale and average them within each debate. Then we give each side equal weight. A combined margin within ±0.45 points counts as a tie. Swapping sides reduces the advantage of an easier position on a motion.
 
 Only completed pairs that pass the benchmark's checks contribute to ratings. An earlier review excluded three matchups in which the motion changed during generation. Their original debates and judgments remain in the records, but the corrected leaderboard excludes them.
 
 ## Limits and caveats
 
 - Results are updated as more models and debates are added.
-- It uses LLM judges rather than human judges, though side swaps, multiple judges, distinct judge families, and agreement diagnostics reduce some noise.
+- LLM judges may share preferences or blind spots. Side swaps, multiple judge families and agreement checks help reveal some of these effects.
 - Models face different opponents and topic counts. Use uncertainty ranges and the head-to-head chart when comparing close scores.
-- The qualitative studies use analyst models: Claude Opus 5.5 (high) for the Kimi comparison and GPT-5.6 Sol (medium) for the September comparison. They are not fully identity-blind, and argument claims are not independently fact-checked.
+- GPT-6 Sol (medium) analyzed the Opus 5.6 debates, Claude Opus 5.5 (high) analyzed the Kimi comparison, and GPT-5.6 Sol (medium) analyzed the September comparison. The analysts saw model IDs. The studies do not independently verify speakers' factual claims.
 - Refusals and service failures affect which debates finish; reliability is reported separately.
 - The older DeepSeek V4.1 Flash entry used an unversioned name that now points to version 1017. Its historical results remain shown, but the two entries are not a controlled comparison of fixed versions.
 - Debate is one capability slice, not a complete measure of model usefulness.
@@ -396,8 +415,9 @@ Only completed pairs that pass the benchmark's checks contribute to ratings. An 
 <details>
 <summary>Detailed reports, earlier studies, and transcripts</summary>
 
-- [December results and examples for six new models](reports/debate_release_notes_20261213.md)
-- [Leaderboard under the revised speech-length guidance](reports/speech_length_protocol_leaderboard_20261213.md)
+- [Opus 5.6 results by opponent and worked examples](reports/debate_release_notes_20261222.md)
+- [Leaderboard under the revised speech-length guidance](reports/speech_length_protocol_leaderboard_20261222.md)
+- [December 13 results and examples for six models](reports/debate_release_notes_20261213_snapshot.md), [speech-length comparison](reports/speech_length_protocol_leaderboard_20261213.md) and [winner-only ranking](reports/debate_winner_only_comparison__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md)
 - [November results across eight new models](reports/debate_release_notes_20261118.md)
 - [November snapshot under the revised speech-length guidance](reports/speech_length_protocol_leaderboard_20261118.md) and [its winner-only comparison](reports/debate_winner_only_comparison__judge_judge_blend_astra62_intake_20261117a_judge4__debate_placement_headroom_prod_20261115a.md)
 - [DeepSeek V4.1 Flash 1017 results](reports/frontier_expansion_deepseek41flash1017_20261024_final_analysis.md)
@@ -407,17 +427,17 @@ Only completed pairs that pass the benchmark's checks contribute to ratings. An 
 
 - [Five-topic coverage report](reports/highlighted_coverage_20261015_stage1_final_analysis.md) — historical [leaderboard](reports/highlighted_coverage_20261015_leaderboard_snapshot.md), [profiles](reports/debate_model_profiles__judge_judge_blend_highlighted_coverage_20261015_finala__debate_all_templates.md), and [heatmap](images/debate_pair_margin_heatmap_current_models__judge_judge_blend_highlighted_coverage_20261015_finala__debate_all_templates.png).
 
-- [Leaderboard report](reports/debate_leaderboard__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md)
-- [Benchmark status](reports/debate_benchmark_status__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md)
-- [Matchup results index](reports/debate_matchup_judgments__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md)
+- [Leaderboard report](reports/debate_leaderboard__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md)
+- [Benchmark status](reports/debate_benchmark_status__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md)
+- [Matchup results index](reports/debate_matchup_judgments__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md)
 - [Wonder and Argon results](reports/frontier_expansion_20261014_final_analysis.md)
 - [Mistral Large 4 results](reports/frontier_expansion_mistral4_20261014_final_analysis.md)
 - [Completed public transcripts](transcripts/)
 
 ### Additional checks
 
-- [Transcript integrity check](reports/debate_proxy_error_audit__judge_judge_blend_current_coverage_20261212b__debate_all_templates.md)
-- All models are linked through direct or indirect matchups, allowing one relative ranking. Across judges, the mean absolute margin bias toward the side presented first is 0.157 margin points. This measures an association with presentation order.
+- [Transcript integrity check](reports/debate_proxy_error_audit__judge_judge_blend_opus56_expansion_20261221a__debate_all_templates.md)
+- All models are linked through direct or indirect matchups, allowing one relative ranking. Across judges, the mean absolute margin bias toward the side presented first is 0.150 margin points. This measures an association with presentation order.
 
 </details>
 
@@ -436,6 +456,8 @@ Only completed pairs that pass the benchmark's checks contribute to ratings. An 
 - [Extended NYT Connections](https://github.com/lechmazur/nyt-connections/) — category induction with distractors
 
 ## Updates
+
+- `2026-12-22`: Added Claude Opus 5.6 (high).
 
 - `2026-12-12`: Added GPT-6.3 Astra (high), Gemini 4 Neon (high), Amazon Ergo 1.0 (high), GLM-5.4 (high), MiniMax M4 (high), and Step 5 (high).
 

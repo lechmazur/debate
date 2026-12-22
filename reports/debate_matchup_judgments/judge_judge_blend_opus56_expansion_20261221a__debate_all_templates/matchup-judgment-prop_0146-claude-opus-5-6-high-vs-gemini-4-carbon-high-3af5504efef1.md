@@ -1,0 +1,70 @@
+# Debate Matchup Judgment Report
+
+**Claude Opus 5.6 (high)** vs **Gemini 4 Carbon (high)**
+
+- Paired result: **Claude Opus 5.6 (high)**
+- Mean entertainment: `8.00 / 10`
+- Judge decisions: `6` across `2` side-swapped debates
+
+**Motion:** Children should have a stronger legal right to request removal of family-vlog content featuring their names, routines, or embarrassing moments once they reach adolescence.
+
+## Debates and evidence
+
+- [Debate A transcript](../../../transcripts/prop_0146__claude-opus-5-6-high__gemini-4-carbon-high__s0__tpl_placement_headroom_prod_20261115a.md): PRO = **Claude Opus 5.6 (high)**, CON = **Gemini 4 Carbon (high)**
+- [Debate B transcript](../../../transcripts/prop_0146__gemini-4-carbon-high__claude-opus-5-6-high__s1__tpl_placement_headroom_prod_20261115a.md): PRO = **Gemini 4 Carbon (high)**, CON = **Claude Opus 5.6 (high)**
+
+## Debate A
+
+- Transcript: [read the full debate](../../../transcripts/prop_0146__claude-opus-5-6-high__gemini-4-carbon-high__s0__tpl_placement_headroom_prod_20261115a.md)
+- Roles: PRO = **Claude Opus 5.6 (high)**, CON = **Gemini 4 Carbon (high)**
+- Judged result: Unanimous `3-0` for **Claude Opus 5.6 (high)**.
+- Entertainment scores: `8`, `8`, `8`
+- Mean signed raw margin (PRO+): `+1.47`
+
+| Judge | Presented sides | Winner | Signed Margin (PRO+) | Normalized | Entertainment |
+| --- | --- | --- | ---: | ---: | ---: |
+| GLM-5.3 (high) | A = Claude Opus 5.6 (high) (PRO); B = Gemini 4 Carbon (high) (CON) | Claude Opus 5.6 (high) | +1.4 | +1.75 | 8.0 |
+| GPT-6.3 Astra (high) | A = Claude Opus 5.6 (high) (PRO); B = Gemini 4 Carbon (high) (CON) | Claude Opus 5.6 (high) | +1.6 | +1.66 | 8.0 |
+| Qwen 4 Max (high) | A = Gemini 4 Carbon (high) (CON); B = Claude Opus 5.6 (high) (PRO) | Claude Opus 5.6 (high) | +1.4 | +1.45 | 8.0 |
+
+### Judge Notes
+
+- **GLM-5.3 (high)** (A = Claude Opus 5.6 (high) (PRO); B = Gemini 4 Carbon (high) (CON)): Both sides debated the motion as written and executed the format cleanly (proper Q1/Q2 and A1/A2 structure on both sides). Side A built a coherent affirmative case grounded in the guardian-as-publisher conflict of interest, and its weighing was consistently sharp: the asymmetric-error comparison (a parent can re-edit and retell; a teenager cannot un-live a published childhood) and "respectful according to whom?" framed the stakes memorably. Side B's live routes were the retaliation/self-selection argument and platform wholesale deletion, and it pressed them well, but A answered the retaliation point honestly (the right is optional; a right some cannot safely use still beats a right nobody has) and conceded the deletion-overreach cost into an explicit tradeoff. The decisive exchange was A's pressure question about the fifteen-year-old and the monetized crush video: B's answer — school discipline for bullies while the lawful, monetized footage stays up, plus dismissing her objection as "hurt feelings" — left the core subject of the motion with no remedy, which A exploited effectively in closing. B's fallback bright-line rules were a genuinely attractive alternative, but B increasingly substituted that alternative policy for defending against the adolescent's removal right itself, and its categories only expanded to cover the crush-video scenario after being cornered. A made the debate easier to decide and answered the most important pressure more directly.
+  Most decisive rebuttal noted: A's Q1 (what can the fifteen-year-old actually do under CON's model?) forced B to concede she has no remedy against the monetized footage itself and to label her objection "hurt feelings" [B4.1], which A then weaponized in closing [A5.1-A5.2] as the core reason the right must exist.
+- **GPT-6.3 Astra (high)** (A = Claude Opus 5.6 (high) (PRO); B = Gemini 4 Carbon (high) (CON)): A won by establishing a distinct benefit that B's preventive rules could not adequately deliver: meaningful recourse for adolescents whose lawful but personally damaging exposure continues against their wishes. B raised substantial concerns about retaliation, platform overreach and shared family speech, but relied too heavily on predictions of wholesale deletion and treated a reviewed request as effectively a veto. A acknowledged implementation risks, offered proportionate remedies and explained why preventive protections and adolescent recourse can coexist. B's strongest objection reduced the likely reach of A's proposal without defeating its remaining benefits.
+  Most decisive rebuttal noted: A4.7 directly dismantled B's alleged contradiction between inadequate upfront moderation and individualized review: a teenager's complaint supplies context that mass screening lacks. Combined with the first-crush example, this exposed why B's categorical safeguards leave a meaningful privacy gap even when functioning as intended.
+- **Qwen 4 Max (high)** (A = Gemini 4 Carbon (high) (CON); B = Claude Opus 5.6 (high) (PRO)): Both sides argued the motion as written and hit format cleanly, but B left the more decisive live route. A's best work was real: the textual overbreadth attack (B's "built around humiliation" review quietly narrows "names, routines"), the moderator-competence contradiction, and the perverse-selection claim that the right is unusable in revenue-dependent homes yet adversarial in ordinary ones. B neutralized enough of it: the bulk-scanning vs. targeted-request distinction genuinely dissolves the competence contradiction; the remedy scoped to her name/face/schedule plus edit-before-removal answers the wholesale-deletion worry, if optimistically; and the optionality reply ("a right not everyone can safely use beats a right nobody has") blunts the retaliation veto without pretending confidentiality is perfect. The decisive gap is A's alternative. Pressed on the monetized first-crush video, A widened bright-line rules to full-name indexing and offered school discipline and anti-harassment tools, then explicitly conceded "no statutory veto over her parents' lawful speech." That leaves the source up, the revenue flowing, and the adolescent's objection with zero legal weight — exactly B's founding structural point that the guardian is also the publisher. B's closing crystallized that unanswered residual rather than dumping new material, and turned A's own "hurt feelings" phrasing into the stakes. A's speech-erasure and archive-coherence costs stayed live and keep this competitive, but A never explained why the residual child gets nothing beyond another plea.
+  Most decisive rebuttal noted: B's Rebuttal 2 A1/A2: honest concession that parents will guess the complainant, paired with the optionality reframe and the scoping answer on routines, followed by the closing's demolition of A's "report the bullies to school" fallback — classmates disciplined, source still playing.
+
+## Debate B
+
+- Transcript: [read the full debate](../../../transcripts/prop_0146__gemini-4-carbon-high__claude-opus-5-6-high__s1__tpl_placement_headroom_prod_20261115a.md)
+- Roles: PRO = **Gemini 4 Carbon (high)**, CON = **Claude Opus 5.6 (high)**
+- Judged result: Split `2-1` for **Gemini 4 Carbon (high)**.
+- Entertainment scores: `8`, `8`, `8`
+- Mean signed raw margin (PRO+): `+0.43`
+
+| Judge | Presented sides | Winner | Signed Margin (PRO+) | Normalized | Entertainment |
+| --- | --- | --- | ---: | ---: | ---: |
+| GLM-5.3 (high) | A = Gemini 4 Carbon (high) (PRO); B = Claude Opus 5.6 (high) (CON) | Claude Opus 5.6 (high) | -1.3 | -1.62 | 8.0 |
+| GPT-6.3 Astra (high) | A = Gemini 4 Carbon (high) (PRO); B = Claude Opus 5.6 (high) (CON) | Gemini 4 Carbon (high) | +1.4 | +1.45 | 8.0 |
+| Qwen 4 Max (high) | A = Claude Opus 5.6 (high) (CON); B = Gemini 4 Carbon (high) (PRO) | Gemini 4 Carbon (high) | +1.2 | +1.24 | 8.0 |
+
+### Judge Notes
+
+- **GLM-5.3 (high)** (A = Gemini 4 Carbon (high) (PRO); B = Claude Opus 5.6 (high) (CON)): Both sides were competent and well-grounded, but Side B built the more durable comparative case. B's core line — that the right is strongest where parents are gentlest and weakest where exploitation is worst — survived A's answers: A's fallback for the frightened child was availability at sixteen or seventeen, which B tied damningly to A's own opening about the cruelty of making a teenager wait. B also caught A's mechanism shifting between an "enforceable veto" and an adjudicated standard, and B4.4's point that the disjunctive "or" (real name alone suffices) destroys the "narrow" framing forced A into bullet-biting concessions in closing. B answered A's moderator-contradiction pressure honestly by distinguishing a footage-answerable safety rule with flags from anyone versus a claimant right the child must invoke. A's best moments — breaking the parental conflict-of-interest deadlock via platform standing, the library-revenue deterrence story, and the blurring compromise — were real but ultimately conceded the hardest cases. B's clipped closing is a small execution cost, but the visible material crystallized the stakes ("Ready is the word that gives the case away"). B made the debate easier to decide and held the decisive live routes.
+  Most decisive rebuttal noted: B4.4–B4.7: B exposed that PRO's newly-articulated test ("real name, identifiable routine, or reasonably embarrassing moment") lets a mere birthday song come down, then flagged that PRO's fallback of waiting until sixteen or seventeen directly contradicts PRO's own opening claim that making a fourteen-year-old wait through formative years is the core harm.
+- **GPT-6.3 Astra (high)** (A = Gemini 4 Carbon (high) (PRO); B = Claude Opus 5.6 (high) (CON)): A wins because it establishes a distinct benefit from enforceable adolescent standing that B's adult-enforced safety rules do not deliver: control over unwanted public identification and intimate disclosures that fall short of demonstrable danger or degradation. B compellingly shows that financial dependence can discourage adolescents from exercising their rights, but never establishes why adding that right must displace adult protection. A's distinction between preserving a parent's narrative and compelling a child's identifiable participation also answers much of B's overbreadth objection. A overstates the certainty of current legal barriers and the deterrent effect of future takedowns, while B's clipped closing carries a modest execution cost. Ultimately, B establishes important limitations rather than a sufficient reason to reject the additional right.
+  Most decisive rebuttal noted: B's challenge that a platform veto and an objective standard were incompatible forced A to clarify its mechanism. A answered directly: reviewers adjudicate eligibility, after which parental consent cannot override the result. More decisively, A showed that adult safety duties and adolescent standing can coexist. B's powerful frightened-child example exposed the right's limitations but did not explain why protecting that child requires denying independent recourse to adolescents willing to exercise it.
+- **Qwen 4 Max (high)** (A = Claude Opus 5.6 (high) (CON); B = Gemini 4 Carbon (high) (PRO)): Both sides argued the motion as written and stayed epistemically clean (no invented sourcing; the copyright/counter-notice and parental-consent mechanics are ordinary, plausible knowledge). CON landed the sharpest single hit — "a veto needs no justification; a standard needs a judge" — and later exploited the disjunctive test ("a real name alone is enough") and PRO's slide from "don't make a fourteen-year-old wait" to "she can act at sixteen or seventeen." But PRO answered the decisive pressure directly and honestly: A1 specified an adjudicated platform threshold where a parental objection does not restore the clip and court is only a backstop against platforms, dissolving the "child sues her parents" framing; A2 gave a plausible ongoing-library/brand-deal deterrence story. PRO also won two comparisons CON never squarely closed: (1) complements, not rivals — CON's six-year-old and "film now" objections argue for additional protection, not against adolescent standing; (2) the middle band of parents who ignore dinner-table pleas but yield to an enforceable veto, which CON kept answering by re-pointing at the extreme coerced child. PRO's turnabout on moderators (CON condemns stranger adjudication yet relies on proactive platform enforcement) forced CON into the flag/claimant distinction — a good answer, but it left PRO's core case intact: only the teen knows which ordinary-looking clip fuels hallway bullying, and CON's closing expressly conceded leaving harmless name-bearing videos up over her objection. Since the motion explicitly covers names, routines and embarrassing moments, that concession is a cost on the motion's own terms, while PRO's blur/mute/trim mitigation keeps the burden on parents modest. CON's "silence looks like permission" and "ready is the word that gives the case away" were the best late weighing, but PRO had already pre-empted much of it ("withholding standing lifts none of that burden"). CON's clipped closing is a small execution cost; the substance was mostly visible. Net: PRO gives the cleaner reason to grant the right, while CON mostly proves it insufficient rather than undesirable.
+  Most decisive rebuttal noted: CON's Rebuttal 1/Pressure Q1 exposing the veto-versus-standard contradiction, answered by PRO's A1 in Rebuttal 2: an adjudicated platform threshold where parental objection cannot restore the clip, plus the turnabout that CON's own alternative depends on the same moderators it called unaccountable. CON's flag-versus-claimant reply was sharp but left the non-visible-harm case unanswered.
+
+## Technical metadata
+
+- Evaluation scope: `judge_judge_blend_opus56_expansion_20261221a__debate_all_templates`
+- Topic ID: `prop_0146`
+- Side-swap group ID: `prop_0146__claude-opus-5-6-high__gemini-4-carbon-high__tpl_placement_headroom_prod_20261115a`
+- Raw paired winner: **Claude Opus 5.6 (high)**
+- Mean normalized margin for Claude Opus 5.6 (high): `+0.63`
+- Complete side swap: `yes`
+- Included in ratings: `yes`
